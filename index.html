@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bom Sono</title>
+<meta name="claude:search" content="Site em português sobre sono, com regulador que ajusta o horário de sono em passos de 15 minutos por dia, diário de sono com média das noites e dicas de higiene do sono. Tem modo claro e noturno.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#f1f3fa;--ink:#141a33;--mute:#555d78;--acc:#3b3f99;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#10121f;--ink:#eef0fa;--mute:#a3a9c2;--acc:#f4d58d;--on:#141a33;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#10121f;--ink:#eef0fa;--mute:#a3a9c2;--acc:#f4d58d;--on:#141a33;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:620px;margin:auto;padding:24px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1,h2,.hora{font-family:Fraunces,Georgia,serif}h1{font-size:2.2rem;margin:0}h2{margin:36px 0 10px;font-size:1.4rem}p{margin:0 0 10px;color:var(--mute)}
+section{scroll-margin-top:16px}
+.box{background:var(--card);border-radius:20px;padding:18px}
+label{display:block;font-size:.9rem;color:var(--mute);margin-bottom:10px}
+input,select{display:block;width:100%;min-width:0;padding:11px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--mute);border-radius:12px}
+button{font:inherit;cursor:pointer;padding:10px 16px;border-radius:12px;border:1px solid var(--mute);background:transparent;color:var(--ink)}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:700;width:100%}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.res div{border:1px solid var(--mute);border-radius:14px;padding:10px;text-align:center}
+.hora{display:block;font-size:1.8rem}
+.barra{height:12px;border-radius:6px;background:var(--acc);margin:4px 0 12px}
+li{margin-bottom:8px}
+
+/* estilo noite roxa */
+:root,:root:not([data-theme=light]),:root[data-theme]{--bg:#12063a;--card:#32207a;--ink:#fff;--mute:#d3ccf5;--acc:#6c56e0;--on:#fff;color-scheme:dark}
+html{background:#12063a}
+body{background:radial-gradient(circle,#b9a8ff 1px,transparent 2px) 0 0/97px 113px,linear-gradient(#0d0430,#2a1472) #12063a}
+header{justify-content:flex-end}
+.topo{text-align:center}.avatar{display:grid;place-items:center;width:80px;height:80px;margin:0 auto 8px;border-radius:50%;background:var(--acc);font-size:2.4rem}
+h1,h2,.hora{font-family:system-ui,sans-serif}
+h2{text-transform:uppercase;font-size:1.1rem;padding-bottom:8px;border-bottom:2px solid var(--mute)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+nav a{display:block;padding:16px 4px;text-align:center;color:#fff;text-decoration:none;font-size:.85rem;font-weight:700;text-transform:uppercase;background:#43288f;border-radius:22px;box-shadow:0 6px 14px #0007}
+nav span{display:block;font-size:2.2rem}
+.box{border-radius:22px;box-shadow:0 6px 14px #0005}
+.folha{margin:32px -16px -48px;padding:8px 16px 48px;border-radius:32px 32px 0 0;background:#000;--card:#1d1640;--bg:#000;--ink:#fff;--mute:#c3bce8;color:var(--ink);color-scheme:dark}
+.folha::before{content:"";display:block;width:45%;height:5px;margin:4px auto;border-radius:3px;background:#c9c5e0}
+#res{max-height:260px;overflow:auto;padding-left:22px}
+.box{background:linear-gradient(145deg,#3a2690,#2a1a6b);border:1px solid #ffffff22}
+.folha .box{background:var(--card)}
+.tar{display:flex;gap:12px;align-items:center;color:var(--ink);font-size:1rem}.tar input{width:22px;height:22px;flex:none}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}button[aria-pressed=true]{background:#fff;color:#241066;font-weight:700}
+#bola{width:150px;height:150px;margin:8px auto 16px;border-radius:50%;background:radial-gradient(#b8a9ff,#6c56e0);transform:scale(.6);transition:transform 4s ease-in-out}
+.graf{display:flex;gap:6px;height:170px;align-items:flex-end;position:relative;margin-bottom:14px}
+.col{flex:1;text-align:center;font-size:.75rem;height:100%;display:flex;flex-direction:column;justify-content:flex-end}
+.col i{display:block;background:#6c56e0;border-radius:8px 8px 3px 3px}
+#linha{position:absolute;left:0;right:0;border-top:2px dashed var(--mute)}
+#aviso{position:fixed;left:0;right:0;top:0;z-index:5;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 14px;background:#fff;color:#241066;text-align:center;font-weight:700}
+#aviso[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#bola{transition:none}}
+</style>
+</head>
+<body>
+<div id="aviso" role="alert" hidden></div>
+<main>
+<div class="topo"><div class="avatar" aria-hidden="true">🌙</div><h1>Bom Sono</h1><p>Planeje a hora de dormir e acompanhe suas noites.</p></div>
+<nav aria-label="Menu principal"><a href="#calc"><span aria-hidden="true">⏰</span>Regular</a><a href="#rotina"><span aria-hidden="true">✅</span>Rotina</a><a href="#respirar"><span aria-hidden="true">🫧</span>Respirar</a><a href="#sons"><span aria-hidden="true">🎧</span>Sons</a><a href="#diario"><span aria-hidden="true">📔</span>Diário</a><a href="#dicas"><span aria-hidden="true">💡</span>Dicas</a></nav>
+
+<section id="calc">
+<h2>Regulador de sono</h2>
+<div class="box">
+<label>Hoje eu acordo às<input type="time" id="atual" value="09:00"></label>
+<label>Quero acordar às<input type="time" id="meta" value="07:00"></label>
+<label>Horas de sono por noite<input type="number" id="horas" min="7" max="10" step="0.5" value="8"></label>
+<p id="resumo"></p>
+<ol id="res"></ol>
+<p><button type="button" id="alerta" aria-pressed="false">🔔 Avisar na hora de deitar</button></p>
+<p id="status"></p>
+<p style="margin:0;font-size:.85rem">O plano muda 15 minutos por dia. Se um passo for difícil, repita o mesmo horário por mais um ou dois dias.</p>
+</div>
+</section>
+
+<section id="rotina">
+<h2>Rotina antes de dormir</h2>
+<div class="box" id="tarefas"></div>
+</section>
+<section id="respirar">
+<h2>Respiração guiada</h2>
+<div class="box" style="text-align:center"><div id="bola"></div><p id="fase" aria-live="polite">Puxe o ar em 4 segundos e solte em 6.</p><button type="button" id="resp">Começar</button></div>
+</section>
+<section id="sons">
+<h2>Sons relaxantes</h2>
+<div class="box">
+<div class="pilulas"><button type="button" data-som="chuva" aria-pressed="false">🌧️ Chuva</button><button type="button" data-som="branco" aria-pressed="false">🌫️ Ruído branco</button><button type="button" data-som="mar" aria-pressed="false">🌊 Mar</button><button type="button" data-som="marrom" aria-pressed="false">🟤 Ruído marrom</button><button type="button" data-som="vento" aria-pressed="false">🌬️ Vento</button><button type="button" data-som="riacho" aria-pressed="false">💧 Riacho</button><button type="button" data-som="fogo" aria-pressed="false">🔥 Fogueira</button><button type="button" data-som="grilos" aria-pressed="false">🦗 Grilos</button><button type="button" data-som="ventilador" aria-pressed="false">🌀 Ventilador</button><button type="button" data-som="tempestade" aria-pressed="false">⛈️ Tempestade</button></div>
+<label>Volume (mais baixo ↔ mais alto)<input type="range" id="vol" min="0" max="200" value="100" style="padding:0;border:0;background:none;accent-color:#a996ff;height:36px"></label>
+<label>Tom (mais grave ↔ mais agudo)<input type="range" id="tom" min="-20" max="20" value="0" style="padding:0;border:0;background:none;accent-color:#a996ff;height:36px"></label>
+<label>Ou use uma gravação sua<input type="file" id="meu" accept="audio/*"></label>
+<p id="erro" role="status"></p>
+<label>Desligar depois de<select id="tempo"><option value="15">15 minutos</option><option value="30" selected>30 minutos</option><option value="60">60 minutos</option></select></label>
+</div>
+</section>
+
+<div class="folha">
+<section id="diario">
+<h2>Diário de sono</h2>
+<form class="box" id="f">
+<label>Noite de<input type="date" id="dia" required></label>
+<label>Dormi às<input type="time" id="dormi" value="23:00" required></label>
+<label>Como acordei<select id="nota"><option value="1">1 – Péssimo</option><option value="2">2 – Cansado</option><option value="3" selected>3 – Normal</option><option value="4">4 – Bem</option><option value="5">5 – Ótimo</option></select></label>
+<label>Acordei às<input type="time" id="acordei" value="07:00" required></label>
+<button class="pri">Salvar noite</button>
+</form>
+<h2>Sua semana</h2>
+<div class="box"><div class="graf" id="graf"></div><p style="margin:0;font-size:.85rem">A linha tracejada é a sua meta. O número abaixo de cada dia é como você acordou.</p></div>
+<p id="media" style="margin-top:14px"></p>
+<div id="lista"></div>
+</section>
+
+<section id="dicas">
+<h2>Para dormir melhor</h2>
+<ul>
+<li>Deite e levante em horários parecidos, inclusive no fim de semana.</li>
+<li>Deixe o quarto escuro, silencioso e fresco.</li>
+<li>Evite cafeína à tarde e à noite.</li>
+<li>Reduza telas e luz forte antes de deitar.</li>
+<li>Evite refeições pesadas e álcool perto da hora de dormir.</li>
+</ul>
+<p>Adultos em geral precisam de 7 horas ou mais por noite. Se a dificuldade para dormir ou o cansaço persistirem, procure um médico.</p>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),raiz=document.documentElement;
+const ler=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+const min=t=>{const[h,m]=t.split(':');return h*60+ +m};
+const hm=n=>{n=(n+2880)%1440;return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+const dur=n=>`${Math.floor(n/60)}h${n%60?String(n%60).padStart(2,'0'):''}`;
+function regular(){
+  $('res').replaceChildren();
+  const horas=+$('horas').value;
+  if(!$('atual').value||!$('meta').value||!(horas>=7&&horas<=10)){$('resumo').textContent='Preencha os horários e escolha de 7 a 10 horas de sono.';return}
+  const de=min($('atual').value),para=min($('meta').value);
+  const dif=((para-de+2160)%1440)-720,dias=Math.ceil(Math.abs(dif)/15);
+  $('resumo').textContent=dias?`Você chega à meta em ${dias} dias.`:`Seu horário já está na meta: deite às ${hm(para-horas*60)} e acorde às ${hm(para)}.`;
+  for(let n=1;n<=dias;n++){
+    const acorda=de+Math.sign(dif)*Math.min(n*15,Math.abs(dif)),li=document.createElement('li');
+    li.textContent=`Dia ${n}: deite às ${hm(acorda-horas*60)} e acorde às ${hm(acorda)}`;
+    $('res').append(li);
+  }
+}
+for(const k of['atual','meta','horas']){if(ler(k))$(k).value=ler(k);$(k).oninput=()=>{gravar(k,$(k).value);regular()}}
+regular();
+let noites={};try{noites=JSON.parse(ler('noites'))||{}}catch(e){}
+let notas={};try{notas=JSON.parse(ler('notas'))||{}}catch(e){}
+const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+function grafico(){
+  const meta=+$('horas').value||8,linha=document.createElement('div');linha.id='linha';
+  linha.style.bottom=36+Math.min(meta/12,1)*110+'px';
+  $('graf').replaceChildren(linha);
+  for(let i=7;i>=1;i--){
+    const x=new Date();x.setDate(x.getDate()-i);const k=iso(x),n=noites[k]||0;
+    const c=document.createElement('div'),v=document.createElement('span'),bar=document.createElement('i'),d=document.createElement('span'),q=document.createElement('span');
+    c.className='col';v.textContent=n?dur(n):'';bar.style.height=Math.min(n/720,1)*110+'px';
+    d.textContent=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][x.getDay()];q.textContent=notas[k]||'–';
+    d.style.height=q.style.height='18px';c.append(v,bar,d,q);$('graf').append(c);
+  }
+}
+function diario(){
+  grafico();
+  const ult=Object.keys(noites).sort().reverse().slice(0,7);
+  $('lista').replaceChildren();
+  for(const k of ult){
+    const n=noites[k],p=document.createElement('p'),barra=document.createElement('div'),x=document.createElement('button');
+    p.textContent=`${k.split('-').reverse().join('/')}: ${dur(n)}${notas[k]?`, nota ${notas[k]}`:''} `;
+    x.textContent='✕';x.ariaLabel='Excluir noite';x.style.padding='2px 9px';x.onclick=()=>{delete noites[k];gravar('noites',JSON.stringify(noites));diario()};
+    p.append(x);barra.className='barra';barra.style.width=Math.min(n/600,1)*100+'%';$('lista').append(p,barra);
+  }
+  $('media').textContent=ult.length?`Média das últimas ${ult.length} noites registradas: ${dur(Math.round(ult.reduce((a,k)=>a+noites[k],0)/ult.length))}`:'Salve sua primeira noite para ver a média.';
+}
+const o=new Date();o.setDate(o.getDate()-1);
+$('dia').value=`${o.getFullYear()}-${String(o.getMonth()+1).padStart(2,'0')}-${String(o.getDate()).padStart(2,'0')}`;
+$('f').onsubmit=e=>{e.preventDefault();
+  noites[$('dia').value]=(min($('acordei').value)-min($('dormi').value)+1440)%1440;
+  notas[$('dia').value]=+$('nota').value;
+  gravar('notas',JSON.stringify(notas));gravar('noites',JSON.stringify(noites));diario()};
+diario();
+$('horas').addEventListener('input',grafico);
+
+// rotina antes de dormir, zera a cada dia
+let feitas={dia:iso(new Date()),x:{}};
+try{const f=JSON.parse(ler('rotinaSono'));if(f&&f.dia===feitas.dia)feitas=f}catch(e){}
+['Desligar as telas','Escurecer o quarto','Escovar os dentes','Separar o que preciso para amanhã','Ler ou relaxar um pouco'].forEach((t,i)=>{
+  const l=document.createElement('label'),c=document.createElement('input');
+  l.className='tar';c.type='checkbox';c.checked=!!feitas.x[i];
+  c.onchange=()=>{feitas.x[i]=c.checked;gravar('rotinaSono',JSON.stringify(feitas))};
+  l.append(c,t);$('tarefas').append(l)});
+
+let ciclo;
+function respirar(entra){
+  $('fase').textContent=entra?'Puxe o ar…':'Solte devagar…';
+  $('bola').style.transitionDuration=entra?'4s':'6s';
+  $('bola').style.transform=`scale(${entra?1:.6})`;
+  ciclo=setTimeout(()=>respirar(!entra),entra?4000:6000);
+}
+$('resp').onclick=()=>{
+  if(ciclo){clearTimeout(ciclo);ciclo=0;$('bola').style.transform='scale(.6)';$('fase').textContent='Puxe o ar em 4 segundos e solte em 6.';$('resp').textContent='Começar'}
+  else{$('resp').textContent='Parar';respirar(true)}
+};
+
+let audio,fonte,lfo,fim,atual='';
+const contexto=()=>{
+  // no iPhone, permite tocar mesmo com o modo silencioso ligado
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!audio)audio=new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state!=='running')audio.resume();
+  return audio;
+};
+function parar(){
+  clearTimeout(fim);if(fonte){const t=audio.currentTime;fonte.saida.gain.setTargetAtTime(0,t,.4);fonte.stop(t+2);if(lfo)lfo.stop(t+2);fonte=null;lfo=null}atual='';
+  document.querySelectorAll('[data-som]').forEach(b=>b.ariaPressed='false');
+}
+document.querySelectorAll('[data-som]').forEach(b=>b.onclick=()=>{
+  const tipo=b.dataset.som,igual=tipo===atual;parar();if(igual)return;
+  const c=contexto();c.resume();
+  const taxa=c.sampleRate,buf=c.createBuffer(1,taxa*(tipo==='tempestade'?30:12),taxa),d=buf.getChannelData(0);
+  let marrom=0,estalo=0,grave=0;
+  for(let i=0;i<d.length;i++){
+    const r=Math.random()*2-1,t=i/taxa;marrom=(marrom+.02*r)/1.02;
+    if(tipo==='marrom')d[i]=marrom*3.5;
+    else if(tipo==='ventilador')d[i]=marrom*2.5+.15*Math.sin(2*Math.PI*90*t);
+    else if(tipo==='fogo'){if(Math.random()<3/taxa)estalo=.6;estalo*=.995;d[i]=marrom*2+r*estalo*.4}
+    else if(tipo==='grilos'){const p=t%1.5;d[i]=p<.45?.22*Math.sin(2*Math.PI*3600*t)*Math.sin(Math.PI*(p%.09)/.09)**2*Math.sin(Math.PI*p/.45):0}
+    else if(tipo==='tempestade'){
+      grave+=(marrom-grave)*.02;
+      // dois trovões distantes em cada repetição de 30 segundos
+      let trovao=0;for(const[t0,forca]of[[5,1],[19,.65]]){const p=t-t0;if(p>0)trovao+=forca*Math.min(p/1.2,1)*Math.exp(-p/2.5)}
+      d[i]=r*.4+grave*7*trovao;
+    }
+    else if(tipo==='chuva'){grave+=(r-grave)*.35;d[i]=grave*.45}
+    else d[i]=r;
+  }
+  // gotas macias: notas curtas, com início suave, espalhadas ao acaso
+  if(tipo==='chuva')for(let n=0;n<84;n++){
+    const ini=Math.floor(Math.random()*(d.length-taxa*.1)),freq=900+Math.random()*1300,forca=.08+Math.random()*.14;
+    for(let j=0;j<taxa*.09;j++){const p=j/taxa;d[ini+j]+=forca*Math.min(p/.004,1)*Math.exp(-p/.018)*Math.sin(2*Math.PI*freq*p)}
+  }
+  // emenda suave entre o fim e o começo da repetição
+  const salto=d[d.length-1]-d[0];for(let i=0;i<d.length;i++)d[i]-=salto*i/d.length;
+  fonte=c.createBufferSource();fonte.buffer=buf;fonte.loop=true;
+  const f=c.createBiquadFilter(),g=c.createGain();
+  f.type=tipo==='riacho'?'bandpass':'lowpass';f.frequency.value={tempestade:1600,chuva:4500,branco:3500,mar:650,marrom:600,vento:400,riacho:900,fogo:2500,grilos:5000,ventilador:500}[tipo];g.gain.value={tempestade:.65,branco:.25,chuva:.4,mar:.6,vento:.65,riacho:.6}[tipo]||.7;
+  const m=c.createGain();m.gain.setValueAtTime(0,c.currentTime);m.gain.linearRampToValueAtTime($('vol').value/100,c.currentTime+3);fonte.saida=m;
+  fonte.filtro=f;fonte.base=f.frequency.value;f.frequency.value=fonte.base*2**($('tom').value/10);
+  const f2=c.createBiquadFilter();f2.type='lowpass';f2.Q.value=0;fonte.filtro2=f2;f2.frequency.value=f.frequency.value*1.5;
+  fonte.connect(f).connect(f2).connect(g).connect(m).connect(c.destination);
+  if(['mar','vento','riacho'].includes(tipo)){lfo=c.createOscillator();const a=c.createGain();lfo.frequency.value={mar:.09,vento:.1,riacho:.8}[tipo];a.gain.value={mar:.4,vento:.3,riacho:.08}[tipo];lfo.connect(a).connect(g.gain);lfo.start()}
+  fonte.start();atual=tipo;b.ariaPressed='true';fim=setTimeout(parar,$('tempo').value*60000);
+});
+for(const k of['vol','tom']){
+  if(ler(k)!==null)$(k).value=ler(k);
+  $(k).oninput=()=>{
+    gravar(k,$(k).value);if(!fonte)return;
+    const t=audio.currentTime;
+    if(k==='vol'){fonte.saida.gain.cancelScheduledValues(t);fonte.saida.gain.setTargetAtTime($('vol').value/100,t,.1)}
+    else{const v=fonte.base*2**($('tom').value/10);fonte.filtro.frequency.setTargetAtTime(v,t,.1);if(fonte.filtro2)fonte.filtro2.frequency.setTargetAtTime(v*1.5,t,.1)}
+  };
+}
+$('meu').onchange=async()=>{
+  const arquivo=$('meu').files[0];if(!arquivo)return;
+  parar();$('erro').textContent='';const c=contexto();
+  try{
+    const buf=await c.decodeAudioData(await arquivo.arrayBuffer());
+    parar();
+    fonte=c.createBufferSource();fonte.buffer=buf;fonte.loop=true;
+    const f=c.createBiquadFilter(),m=c.createGain();f.type='lowpass';fonte.filtro=f;fonte.base=5000;fonte.saida=m;
+    f.frequency.value=5000*2**($('tom').value/10);
+    m.gain.setValueAtTime(0,c.currentTime);m.gain.linearRampToValueAtTime($('vol').value/100,c.currentTime+3);
+    fonte.connect(f).connect(m).connect(c.destination);fonte.start();atual='meu';
+    fim=setTimeout(parar,$('tempo').value*60000);
+    $('erro').textContent='Tocando sua gravação. Escolha outro som para parar.';
+  }catch(e){$('erro').textContent='Não consegui abrir esse arquivo. Tente um MP3 ou M4A.'}
+  $('meu').value='';
+};
+$('tempo').onchange=()=>{if(atual){clearTimeout(fim);fim=setTimeout(parar,$('tempo').value*60000)}};
+
+// aviso de deitar, seguindo o passo de hoje no plano
+if(!ler('inicio'))gravar('inicio',iso(new Date()));
+let inicio=ler('inicio')||iso(new Date()),avisar=false,ultimo='';
+['atual','meta','horas'].forEach(k=>$(k).addEventListener('input',()=>{inicio=iso(new Date());gravar('inicio',inicio)}));
+function deitar(){
+  const de=min($('atual').value),dif=((min($('meta').value)-de+2160)%1440)-720;
+  const n=Math.round((new Date(iso(new Date())+'T12:00')-new Date(inicio+'T12:00'))/864e5)+1;
+  return hm(de+Math.sign(dif)*Math.min(n*15,Math.abs(dif))-$('horas').value*60);
+}
+$('alerta').onclick=()=>{
+  avisar=!avisar;$('alerta').ariaPressed=String(avisar);if(avisar)contexto().resume();else $('aviso').hidden=true;
+  $('status').textContent=avisar?`Aviso ativo para as ${deitar()}. Mantenha o site aberto.`:'';
+};
+setInterval(()=>{
+  if(!avisar||!$('atual').value||!$('meta').value)return;
+  const a=new Date(),agora=hm(a.getHours()*60+a.getMinutes()),chave=iso(a)+agora;
+  if(agora!==deitar()||chave===ultimo)return;
+  ultimo=chave;$('aviso').textContent='🌙 Hora de deitar (toque para fechar)';$('aviso').hidden=false;
+  const c=contexto(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=520;o.start();o.stop(c.currentTime+.6);
+},5000);
+$('aviso').onclick=()=>$('aviso').hidden=true;
+</script>
+</body>
+</html>
